@@ -205,6 +205,141 @@
             font-size: 1.02rem;
         }
 
+        /* Reviews */
+        .review-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .star-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+        }
+
+        .star-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-right: 0.35rem;
+        }
+
+        .star-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text-muted);
+            font-size: 1.35rem;
+            line-height: 1;
+            padding: 0.35rem 0.6rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .star-btn.active,
+        .star-btn:hover {
+            color: #ffd43b;
+            border-color: rgba(255, 212, 59, 0.6);
+            background: rgba(255, 212, 59, 0.12);
+        }
+
+        .review-form textarea {
+            width: 100%;
+            background: #0c0f0e;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+        }
+
+        .review-form textarea:focus {
+            border-color: var(--toxic-green);
+        }
+
+        .submit-btn {
+            align-self: flex-start;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.82rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 0.7rem 1.4rem;
+            cursor: pointer;
+            transition: opacity 0.2s ease;
+        }
+
+        .submit-btn:hover { opacity: 0.9; }
+
+        .review-status {
+            font-size: 0.88rem;
+            min-height: 1.2rem;
+            color: var(--toxic-green);
+        }
+
+        .review-status.error { color: #ff7b84; }
+
+        .reviews-heading {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.85rem;
+        }
+
+        .review-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .review-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-left: 3px solid var(--toxic-green);
+            border-radius: 12px;
+            padding: 0.9rem 1.15rem;
+        }
+
+        .review-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .review-stars {
+            color: #ffd43b;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+        .review-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .review-desc {
+            color: #d5dcd7;
+            font-size: 0.95rem;
+        }
+
+        .review-empty {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0.75rem 0;
+        }
+
         footer {
             background: rgba(6, 8, 7, 0.94);
             border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -270,7 +405,6 @@
     <main>
         <section class="hero">
             <div class="avatar-wrapper">
-                <!-- Make sure IMG_1402.webp is uploaded to your repo next to index.html -->
                 <img src="IMG_1402.webp" alt="Lil_CubensisSG Profile Picture">
             </div>
             <div class="role-tag">Founder &amp; Owner</div>
@@ -281,6 +415,27 @@
         <section class="card">
             <h2>About Me</h2>
             <p>Bio coming soon — Lil_CubensisSG hasn't written a bio yet.</p>
+        </section>
+
+        <section class="card">
+            <h2>Reviews</h2>
+
+            <form class="review-form" id="review-form">
+                <div class="star-row" role="radiogroup" aria-label="Rating from 1 to 5 stars">
+                    <span class="star-label">Rating (required):</span>
+                    <button type="button" class="star-btn" data-rating="1" aria-label="1 star">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="2" aria-label="2 stars">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="3" aria-label="3 stars">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="4" aria-label="4 stars">&#9733;</button>
+                    <button type="button" class="star-btn" data-rating="5" aria-label="5 stars">&#9733;</button>
+                </div>
+                <textarea id="review-desc" rows="3" maxlength="300" placeholder="Optional description..."></textarea>
+                <button type="submit" class="submit-btn">Post Review</button>
+                <div class="review-status" id="review-status"></div>
+            </form>
+
+            <div class="reviews-heading">Recent Reviews (Latest 5)</div>
+            <div class="review-list" id="review-list"></div>
         </section>
     </main>
 
@@ -298,6 +453,153 @@
             </div>
         </div>
     </footer>
+
+    <script>
+        const SHARED_REVIEWS_API = "https://enormous-rate-your-flow.base44.app/api/public-routes/reviews"; //[cite: 5]
+        const STORAGE_KEY = "afflicted_rp_reviews_v1";
+
+        let selectedRating = 0;
+        const starButtons = document.querySelectorAll(".star-btn");
+        const form = document.getElementById("review-form");
+        const descInput = document.getElementById("review-desc");
+        const statusEl = document.getElementById("review-status");
+        const listEl = document.getElementById("review-list");
+
+        function paintStars(rating) {
+            starButtons.forEach(btn => {
+                const val = Number(btn.dataset.rating);
+                btn.classList.toggle("active", val <= rating);
+            });
+        }
+
+        starButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                selectedRating = Number(btn.dataset.rating);
+                paintStars(selectedRating);
+                statusEl.textContent = "";
+                statusEl.className = "review-status";
+            });
+        });
+
+        function renderReviews(reviews) {
+            const latestFive = (reviews || []).slice(0, 5);
+            if (!latestFive.length) {
+                listEl.innerHTML = '<div class="review-empty">No reviews yet. Be the first to leave one above.</div>';
+                return;
+            }
+
+            listEl.innerHTML = latestFive.map(r => {
+                const rating = Math.min(5, Math.max(1, Number(r.rating) || 1));
+                const stars = "&#9733;".repeat(rating) + "&#9734;".repeat(5 - rating);
+                const safeDesc = r.description ? escapeHtml(r.description) : "<em>No description provided.</em>";
+                const rawDate = r.createdAt || r.created_at || "";
+                const safeDate = rawDate ? escapeHtml(rawDate) : "";
+                return `
+                    <div class="review-item">
+                        <div class="review-top">
+                            <span class="review-stars">${stars} (${rating}/5)</span>
+                            <span class="review-date">${safeDate}</span>
+                        </div>
+                        <div class="review-desc">${safeDesc}</div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function loadLocalReviews() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? JSON.parse(raw) : [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveLocalReviews(reviews) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(reviews.slice(0, 50)));
+            } catch {}
+        }
+
+        function extractReviewsList(data) {
+            if (Array.isArray(data)) return data;
+            if (Array.isArray(data?.reviews)) return data.reviews;
+            if (Array.isArray(data?.data)) return data.data;
+            if (Array.isArray(data?.items)) return data.items;
+            return [];
+        }
+
+        async function fetchReviews() {
+            if (!SHARED_REVIEWS_API) {
+                renderReviews(loadLocalReviews());
+                return;
+            }
+            try {
+                const res = await fetch(SHARED_REVIEWS_API, { cache: "no-store" });
+                if (!res.ok) throw new Error("Fetch failed");
+                const data = await res.json();
+                const list = extractReviewsList(data);
+                saveLocalReviews(list);
+                renderReviews(list);
+            } catch {
+                renderReviews(loadLocalReviews());
+            }
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (selectedRating < 1 || selectedRating > 5) {
+                statusEl.textContent = "Please select a 1 to 5 star rating.";
+                statusEl.className = "review-status error";
+                return;
+            }
+
+            const newReview = {
+                rating: selectedRating,
+                description: descInput.value.trim()
+            };
+
+            if (SHARED_REVIEWS_API) {
+                try {
+                    const res = await fetch(SHARED_REVIEWS_API, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(newReview)
+                    });
+                    if (!res.ok) throw new Error("Post failed");
+                    await fetchReviews();
+                } catch {
+                    const fallback = [{ ...newReview, createdAt: new Date().toLocaleString() }, ...loadLocalReviews()];
+                    saveLocalReviews(fallback);
+                    renderReviews(fallback);
+                    statusEl.textContent = "Saved locally; shared server unreachable.";
+                    statusEl.className = "review-status error";
+                    return;
+                }
+            } else {
+                const fallback = [{ ...newReview, createdAt: new Date().toLocaleString() }, ...loadLocalReviews()];
+                saveLocalReviews(fallback);
+                renderReviews(fallback);
+            }
+
+            selectedRating = 0;
+            paintStars(0);
+            descInput.value = "";
+            statusEl.textContent = SHARED_REVIEWS_API ? "Review posted for everyone!" : "Review saved in this browser.";
+            statusEl.className = "review-status";
+        });
+
+        fetchReviews();
+    </script>
 
 </body>
 </html>
