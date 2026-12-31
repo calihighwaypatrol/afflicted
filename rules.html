@@ -1,0 +1,305 @@
+<!-- rules.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules | The Afflicted RP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 10, 0.88);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-placeholder {
+            height: 44px;
+            padding: 0 0.9rem;
+            border-radius: 8px;
+            border: 1px dashed rgba(73, 255, 106, 0.45);
+            background: rgba(73, 255, 106, 0.06);
+            color: var(--toxic-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(73, 255, 106, 0.08);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
+        }
+
+        main {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.25rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            margin-bottom: 1.75rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.15rem;
+            color: var(--toxic-green);
+            text-transform: uppercase;
+        }
+
+        .rule-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .rule-list li {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-left: 4px solid var(--blood-red);
+            border-radius: 12px;
+            padding: 0.95rem 1.2rem;
+            color: #d5dcd7;
+            font-size: 1rem;
+        }
+
+        .rule-title {
+            font-weight: 700;
+            color: var(--toxic-green);
+            margin-right: 0.35rem;
+        }
+
+        footer {
+            background: rgba(6, 8, 7, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--toxic-green);
+        }
+
+        .footer-links a.highlight {
+            color: var(--blood-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-left">
+            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <div class="nav-badge">The Afflicted RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="roles.html" class="nav-btn">Roles</a>
+            <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="rules.html" class="nav-btn active">Rules</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="role-tag">The Afflicted RP</div>
+            <h1>Rules</h1>
+            <p class="subtitle">Follow these rules during every session.</p>
+        </section>
+
+        <section class="card">
+            <h2>Server Rules</h2>
+            <ul class="rule-list">
+                <li><span class="rule-title">MEDIUM gear at max</span> — No heavy stuff or OP items like tanks, grenades, etc.</li>
+                <li><span class="rule-title">Afflicted are normalized zombies</span> — Just with some benefits, you are not a mutant.</li>
+                <li><span class="rule-title">RP fear correctly</span> — Your surviving in an abandoned city alone.</li>
+                <li><span class="rule-title">LIMIT CRP</span> — As much as possible, let people develop character lore.</li>
+                <li><span class="rule-title">No trolling</span> — Kick then a ban.</li>
+                <li><span class="rule-title">No random killing, meta gaming, god modding</span></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="roles.html">Roles</a>
+                <a href="locations.html">Locations</a>
+                <a href="rules.html" class="highlight">Rules</a>
+                <a href="copyright.html">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
