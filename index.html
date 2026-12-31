@@ -1,0 +1,302 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Afflicted RP | Brookhaven RP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 10, 0.88);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-placeholder {
+            height: 44px;
+            padding: 0 0.9rem;
+            border-radius: 8px;
+            border: 1px dashed rgba(73, 255, 106, 0.45);
+            background: rgba(73, 255, 106, 0.06);
+            color: var(--toxic-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(73, 255, 106, 0.08);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
+        }
+
+        main {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .avatar-wrapper {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blood-red), var(--toxic-green));
+            padding: 4px;
+            box-shadow: 0 0 30px rgba(255, 46, 59, 0.3);
+        }
+
+        .avatar-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            background: var(--card-bg);
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.25rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            margin-bottom: 1.75rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.15rem;
+            color: var(--toxic-green);
+            text-transform: uppercase;
+        }
+
+        .card p {
+            color: #d5dcd7;
+            font-size: 1.02rem;
+        }
+
+        footer {
+            background: rgba(6, 8, 7, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--toxic-green);
+        }
+
+        .footer-links a.highlight {
+            color: var(--blood-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-left">
+            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <div class="nav-badge">The Afflicted RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn active">Home</a>
+            <a href="roles.html" class="nav-btn">Roles</a>
+            <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="rules.html" class="nav-btn">Rules</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="avatar-wrapper">
+                <img src="IMG_0628.jpeg" alt="Lil_CubensisSG Profile Picture">
+            </div>
+            <div class="role-tag">Founder &amp; Owner</div>
+            <h1>Lil_CubensisSG</h1>
+            <p class="subtitle">Welcome to The Afflicted RP hub on Roblox Brookhaven.</p>
+        </section>
+
+        <section class="card">
+            <h2>About Me</h2>
+            <p>Bio coming soon — Lil_CubensisSG hasn't written a bio yet.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html" class="highlight">Home</a>
+                <a href="roles.html">Roles</a>
+                <a href="locations.html">Locations</a>
+                <a href="rules.html">Rules</a>
+                <a href="copyright.html">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
