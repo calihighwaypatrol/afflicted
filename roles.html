@@ -1,0 +1,389 @@
+<!-- roles.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roles | The Afflicted RP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 10, 0.88);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo-placeholder {
+            height: 44px;
+            padding: 0 0.9rem;
+            border-radius: 8px;
+            border: 1px dashed rgba(73, 255, 106, 0.45);
+            background: rgba(73, 255, 106, 0.06);
+            color: var(--toxic-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            text-transform: uppercase;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(73, 255, 106, 0.08);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
+        }
+
+        main {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2.25rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            margin-bottom: 1.75rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.15rem;
+            color: var(--toxic-green);
+            text-transform: uppercase;
+        }
+
+        .role-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .role-list li {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 0.85rem 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .role-name {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .role-count {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            color: var(--blood-red);
+            background: rgba(255, 46, 59, 0.14);
+            border: 1px solid rgba(255, 46, 59, 0.35);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+        }
+
+        .role-note {
+            display: block;
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        footer {
+            background: rgba(6, 8, 7, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--toxic-green);
+        }
+
+        .footer-links a.highlight {
+            color: var(--blood-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-left">
+            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <div class="nav-badge">The Afflicted RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="roles.html" class="nav-btn active">Roles</a>
+            <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="rules.html" class="nav-btn">Rules</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="role-tag">The Afflicted RP</div>
+            <h1>Roles</h1>
+            <p class="subtitle">Pick a faction and check available spots before joining the session.</p>
+        </section>
+
+        <section class="card">
+            <h2>The Afflicted</h2>
+            <ul class="role-list">
+                <li>
+                    <span class="role-name">Speed Afflicted</span>
+                    <span class="role-count">0/3</span>
+                    <span class="role-note">Less damage, but greater speed.</span>
+                </li>
+                <li>
+                    <span class="role-name">Heavy Afflicted</span>
+                    <span class="role-count">0/3</span>
+                    <span class="role-note">Your slower, and do normal damage, but have a greater impact to tank stuff.</span>
+                </li>
+                <li>
+                    <span class="role-name">Strength Afflicted</span>
+                    <span class="role-count">0/2</span>
+                    <span class="role-note">Normal afflicted but stronger.</span>
+                </li>
+                <li>
+                    <span class="role-name">Normal Afflicted</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Raiders &#127988;&#8205;&#9760;&#65039;</h2>
+            <ul class="role-list">
+                <li>
+                    <span class="role-name">Raider Captain</span>
+                    <span class="role-count">0/1</span>
+                    <span class="role-note">Guide your nation to power.</span>
+                </li>
+                <li>
+                    <span class="role-name">Troops</span>
+                    <span class="role-count">0/4</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Survivors &#127957;&#65039;</h2>
+            <ul class="role-list">
+                <li>
+                    <span class="role-name">Survivors</span>
+                    <span class="role-count">0/inf</span>
+                    <span class="role-note">Survive, group up, and make it to the evacuation chopper.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Research Subteam &#128138;</h2>
+            <p class="role-note" style="margin-bottom: 0.9rem;">Restore the human race.</p>
+            <ul class="role-list">
+                <li>
+                    <span class="role-name">Neurologist</span>
+                    <span class="role-count">0/1</span>
+                    <span class="role-note">[Head of research team] — Director of operations.</span>
+                </li>
+                <li>
+                    <span class="role-name">EMS Operator</span>
+                    <span class="role-count">0/1</span>
+                    <span class="role-note">Heal people, slow the infection.</span>
+                </li>
+                <li>
+                    <span class="role-name">Researcher</span>
+                    <span class="role-count">0/1</span>
+                    <span class="role-note">Research the afflicted behavior.</span>
+                </li>
+                <li>
+                    <span class="role-name">Scientist</span>
+                    <span class="role-count">0/1</span>
+                    <span class="role-note">Develop vaccines n cures.</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="roles.html" class="highlight">Roles</a>
+                <a href="locations.html">Locations</a>
+                <a href="rules.html">Rules</a>
+                <a href="copyright.html">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
