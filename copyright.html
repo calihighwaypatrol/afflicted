@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Copyright Intent | Zombie RP</title>
+    <title>Copyright Intent | The Afflicted RP</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
 
@@ -55,19 +55,13 @@
             text-decoration: none;
         }
 
-        .nav-logo-placeholder {
+        .nav-logo {
             height: 44px;
-            padding: 0 0.9rem;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
             border-radius: 8px;
-            border: 1px dashed rgba(73, 255, 106, 0.45);
-            background: rgba(73, 255, 106, 0.06);
-            color: var(--toxic-green);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            text-transform: uppercase;
+            display: block;
         }
 
         .nav-badge {
@@ -107,6 +101,13 @@
             color: var(--toxic-green);
         }
 
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
+        }
+
         main {
             max-width: 900px;
             width: 100%;
@@ -117,42 +118,29 @@
 
         .hero {
             text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .role-tag {
-            display: inline-block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            color: var(--blood-red);
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
+            margin-bottom: 2.5rem;
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 800;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             letter-spacing: 1px;
         }
 
         .subtitle {
             color: var(--text-muted);
             font-size: 1.05rem;
-            max-width: 600px;
-            margin: 0 auto;
         }
 
         .card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 20px;
-            padding: 2.25rem;
+            padding: 2rem;
             position: relative;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-            margin-bottom: 1.75rem;
         }
 
         .card::before {
@@ -167,28 +155,67 @@
 
         .card h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             letter-spacing: 1.5px;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1rem;
             color: var(--toxic-green);
             text-transform: uppercase;
         }
 
         .card p {
             color: #d5dcd7;
-            font-size: 1.02rem;
-            margin-bottom: 1rem;
+            font-size: 1rem;
+            margin-bottom: 0.9rem;
         }
 
-        .card p:last-child { margin-bottom: 0; }
+        .card p:last-child {
+            margin-bottom: 0;
+        }
 
         footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            background: rgba(6, 8, 7, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
             margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--toxic-green);
+        }
+
+        .footer-links a.highlight {
+            color: var(--blood-red);
+            font-weight: 600;
         }
     </style>
 </head>
@@ -196,40 +223,46 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <div class="nav-logo-placeholder">No Logo Yet</div>
-            <div class="nav-badge">Zombie RP</div>
+            <img src="OIG4.png" alt="The Afflicted RP Logo" class="nav-logo">
+            <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
             <a href="index.html" class="nav-btn">Home</a>
             <a href="roles.html" class="nav-btn">Roles</a>
-            <a href="events.html" class="nav-btn">Events</a>
             <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="rules.html" class="nav-btn">Rules</a>
+            <a href="lore.html" class="nav-btn">Lore</a>
         </div>
     </nav>
 
     <main>
         <section class="hero">
-            <div class="role-tag">Legal &amp; Notice</div>
             <h1>Copyright Intent</h1>
-            <p class="subtitle">Zombie Roleplay &bull; Brookhaven RP Server</p>
+            <p class="subtitle">Ownership and fan-project notices for The Afflicted RP.</p>
         </section>
 
         <section class="card">
-            <h2>No Copyright Infringement Intended</h2>
-            <p>
-                This roleplay hub is a fan-made Roblox Brookhaven community created solely for entertainment and roleplay purposes. It is not affiliated with, endorsed by, or officially connected to Roblox Corporation or Brookhaven RP.
-            </p>
-            <p>
-                All names, venue references, and trademarks belong to their respective owners. No copyright infringement is intended.
-            </p>
-            <p>
-                If you are a rights holder and want anything removed or updated, contact the owner (Lil_CubensisSG).
-            </p>
+            <h2>Notice</h2>
+            <p>The Afflicted RP is a community-run roleplay hub managed by Lil_CubensisSG.</p>
+            <p>Roblox and Brookhaven RP belong to their respective owners. This site is not an official Roblox or Brookhaven product.</p>
+            <p>Original server lore, custom dossier text, and community assets remain with their respective creators.</p>
         </section>
     </main>
 
     <footer>
-        &copy; 2026 Zombie Roleplay &bull; Owner: Lil_CubensisSG
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="roles.html">Roles</a>
+                <a href="locations.html">Locations</a>
+                <a href="rules.html">Rules</a>
+                <a href="lore.html">Lore</a>
+                <a href="copyright.html" class="highlight">Copyright Intent</a>
+            </div>
+        </div>
     </footer>
 
 </body>
