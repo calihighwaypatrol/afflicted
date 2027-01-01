@@ -1,0 +1,362 @@
+<!-- lore.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lore | The Afflicted RP</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-dark: #090b0a;
+            --card-bg: #131715;
+            --blood-red: #ff2e3b;
+            --toxic-green: #49ff6a;
+            --text-main: #eef2ef;
+            --text-muted: #9aa39d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.75;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            background-image:
+                radial-gradient(circle at 15% 15%, rgba(255, 46, 59, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 85%, rgba(73, 255, 106, 0.12) 0%, transparent 42%);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 6%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 11, 10, 0.88);
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            height: 44px;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
+            border-radius: 8px;
+            display: block;
+        }
+
+        .nav-badge {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--toxic-green);
+            border: 1px solid var(--toxic-green);
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            background: rgba(73, 255, 106, 0.08);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--toxic-green);
+            color: var(--toxic-green);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(90deg, var(--blood-red), #9e121b);
+            border-color: var(--blood-red);
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(255, 46, 59, 0.35);
+        }
+
+        main {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+            flex: 1;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .role-tag {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 4.5vw, 2.85rem);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            margin-bottom: 1.5rem;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2rem;
+            right: 2rem;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--blood-red), var(--toxic-green), transparent);
+        }
+
+        .card h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+            margin-bottom: 1rem;
+            color: var(--toxic-green);
+            text-transform: uppercase;
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.92rem;
+            letter-spacing: 1px;
+            color: var(--blood-red);
+            text-transform: uppercase;
+            margin: 1.1rem 0 0.35rem;
+        }
+
+        .card p {
+            color: #d5dcd7;
+            font-size: 1rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .symptom-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            margin: 0.5rem 0 0.9rem;
+            padding-left: 0;
+        }
+
+        .symptom-list li {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--toxic-green);
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            color: #d5dcd7;
+        }
+
+        footer {
+            background: rgba(6, 8, 7, 0.94);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 2.25rem 6%;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            margin-bottom: 1.1rem;
+        }
+
+        .footer-brand strong {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem 1.75rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--toxic-green);
+        }
+
+        .footer-links a.highlight {
+            color: var(--blood-red);
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-left">
+            <img src="OIG4.png" alt="The Afflicted RP Logo" class="nav-logo">
+            <div class="nav-badge">The Afflicted RP</div>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-btn">Home</a>
+            <a href="roles.html" class="nav-btn">Roles</a>
+            <a href="locations.html" class="nav-btn">Locations</a>
+            <a href="rules.html" class="nav-btn">Rules</a>
+            <a href="lore.html" class="nav-btn active">Lore</a>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="role-tag">Archive Dossier</div>
+            <h1>The Bloom: A Biograph of the Sporefall</h1>
+            <p class="subtitle">Chronicle of the contamination, transformation, and reclamation.</p>
+        </section>
+
+        <section class="card">
+            <h2>I. The First Signs</h2>
+            <p>The event that would later be called "SporeFall" began without spectacle. In early spring, gardeners in the Riverside District reported a strange powder clinging to leaves—pale, iridescent, and impossible to wash off. At first it was dismissed as an unusual seasonal fungus. Only later did researchers realize the powder was not residue at all, but active spores, already burrowing into plant tissue.</p>
+            <p>Within a week, every public park showed signs of accelerated growth. Vines thickened. Tree bark split open to reveal fibrous, pale-green veins. Flowers bloomed out of season, their petals dusted with the same shimmering particulate.</p>
+            <p>The city had no idea it was breathing in its own undoing.</p>
+        </section>
+
+        <section class="card">
+            <h2>II. The Oxygen Shift</h2>
+            <p>As the spore infiltrated plant systems, it altered their respiration. Trees and shrubs began releasing oxygen laced with microscopic fungal motes—too small to see, too resilient to filter. Air quality monitors detected nothing unusual; chemically, the oxygen was still oxygen.</p>
+            <p>Biologically, it was contaminated.</p>
+            <p>Residents began experiencing symptoms that seemed unrelated:</p>
+            <ul class="symptom-list">
+                <li>persistent fatigue</li>
+                <li>shallow breathing</li>
+                <li>headaches that worsened in green spaces or dampt enviorments</li>
+                <li>a faint metallic taste when outdoors</li>
+            </ul>
+            <p>Doctors blamed seasonal allergies. But the spores were already inside their lungs, threading through alveoli like roots through soil.</p>
+        </section>
+
+        <section class="card">
+            <h2>III. The Weakening</h2>
+            <p>The spore’s true danger was subtle. It did not kill. It eroded.</p>
+            <p>Once inhaled, the motes settled in the respiratory tract and slowly weakened the immune system. Healthy individuals felt only mild discomfort. But anyone already struggling—those with chronic illness, malnutrition, untreated infections, or advanced age—began to decline rapidly.</p>
+            <p>Hospitals filled with patients whose bodies seemed to be “slipping,” organs failing without clear cause. Blood tests showed elevated fungal markers, but no known species matched.</p>
+            <p>The city’s oxygen had become a carrier.</p>
+        </section>
+
+        <section class="card">
+            <h2>IV. The Threshold of Death</h2>
+            <p>The transformation began only when a person’s body reached the brink of death. As organs shut down, the spores inside them activated a secondary phase. Mycelial threads spread through tissue, reinforcing bones, stiffening muscles, and rewiring neural pathways.</p>
+            <p>The dying did not stay dead.</p>
+            <p>They rose as Afflicted.</p>
+        </section>
+
+        <section class="card">
+            <h2>V. The Afflicted</h2>
+            <p>Afflicted were not zombies, nor possessed. They were restructured humans, their biology rewritten by the spore’s final directive: survival through propagation.</p>
+
+            <h3>Appearance</h3>
+            <ul class="symptom-list">
+                <li>Skin marbled with fungal veins</li>
+                <li>Eyes clouded with mossy film</li>
+                <li>Breath releasing faint spore clouds</li>
+                <li>Rigid, plant‑like posture that snapped into motion when provoked</li>
+            </ul>
+
+            <h3>Behavior</h3>
+            <p>Afflicted wandered the city with slow, deliberate movements, drawn to warmth and sound. They avoided bright light, which disrupted the spores’ coordination. Some lingered near familiar places—homes, workplaces—suggesting fragments of memory remained, buried beneath instinct.</p>
+
+            <h3>Purpose</h3>
+            <p>Every Afflicted was a mobile dispersal unit. Their exhalations, sweat, and even footsteps released spores, ensuring the infection reached places plants could not.</p>
+        </section>
+
+        <section class="card">
+            <h2>VI. The City’s Decline</h2>
+            <p>As more civilians weakened and died, more Afflicted emerged. The city’s plant life grew into dense, unnatural thickets. Oxygen contamination reached total saturation. Emergency evacuations failed; the spores traveled on wind currents, slipping through ventilation systems and open windows.</p>
+            <p>Infrastructure collapsed under invasive roots. Streets cracked. Buildings were swallowed by creeping vines. Entire districts became overgrown labyrinths patrolled by Afflicted drifting between mutated flora.</p>
+            <p>The city did not fall in a single catastrophic moment.<br>It was reclaimed, quietly and thoroughly, by a lifeform that never intended destruction—only expansion.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>THE AFFLICTED RP</strong> &bull; Owner: Lil_CubensisSG &bull; &copy; 2026
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="roles.html">Roles</a>
+                <a href="locations.html">Locations</a>
+                <a href="rules.html">Rules</a>
+                <a href="lore.html" class="highlight">Lore</a>
+                <a href="copyright.html">Copyright Intent</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
