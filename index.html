@@ -55,19 +55,13 @@
             text-decoration: none;
         }
 
-        .nav-logo-placeholder {
+        .nav-logo {
             height: 44px;
-            padding: 0 0.9rem;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
             border-radius: 8px;
-            border: 1px dashed rgba(73, 255, 106, 0.45);
-            background: rgba(73, 255, 106, 0.06);
-            color: var(--toxic-green);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            text-transform: uppercase;
+            display: block;
         }
 
         .nav-badge {
@@ -205,7 +199,6 @@
             font-size: 1.02rem;
         }
 
-        /* Reviews */
         .review-form {
             display: flex;
             flex-direction: column;
@@ -327,6 +320,8 @@
         .review-date {
             font-size: 0.78rem;
             color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .review-desc {
@@ -391,7 +386,7 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <img src="OIG4.png" alt="The Afflicted RP Logo" class="nav-logo">
             <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
@@ -399,6 +394,7 @@
             <a href="roles.html" class="nav-btn">Roles</a>
             <a href="locations.html" class="nav-btn">Locations</a>
             <a href="rules.html" class="nav-btn">Rules</a>
+            <a href="lore.html" class="nav-btn">Lore</a>
         </div>
     </nav>
 
@@ -449,13 +445,14 @@
                 <a href="roles.html">Roles</a>
                 <a href="locations.html">Locations</a>
                 <a href="rules.html">Rules</a>
+                <a href="lore.html">Lore</a>
                 <a href="copyright.html">Copyright Intent</a>
             </div>
         </div>
     </footer>
 
     <script>
-        const SHARED_REVIEWS_API = "https://enormous-rate-your-flow.base44.app/api/public-routes/reviews"; //[cite: 5]
+        const SHARED_REVIEWS_API = "https://enormous-rate-your-flow.base44.app/api/public-routes/reviews";
         const STORAGE_KEY = "afflicted_rp_reviews_v1";
 
         let selectedRating = 0;
@@ -481,6 +478,15 @@
             });
         });
 
+        function formatDate(rawDate) {
+            if (!rawDate) return "";
+            const parsed = new Date(rawDate);
+            if (!Number.isNaN(parsed.getTime())) {
+                return parsed.toLocaleDateString();
+            }
+            return String(rawDate);
+        }
+
         function renderReviews(reviews) {
             const latestFive = (reviews || []).slice(0, 5);
             if (!latestFive.length) {
@@ -493,7 +499,7 @@
                 const stars = "&#9733;".repeat(rating) + "&#9734;".repeat(5 - rating);
                 const safeDesc = r.description ? escapeHtml(r.description) : "<em>No description provided.</em>";
                 const rawDate = r.createdAt || r.created_at || "";
-                const safeDate = rawDate ? escapeHtml(rawDate) : "";
+                const safeDate = rawDate ? escapeHtml(formatDate(rawDate)) : "";
                 return `
                     <div class="review-item">
                         <div class="review-top">
