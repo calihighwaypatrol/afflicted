@@ -55,19 +55,13 @@
             text-decoration: none;
         }
 
-        .nav-logo-placeholder {
+        .nav-logo {
             height: 44px;
-            padding: 0 0.9rem;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
             border-radius: 8px;
-            border: 1px dashed rgba(73, 255, 106, 0.45);
-            background: rgba(73, 255, 106, 0.06);
-            color: var(--toxic-green);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            text-transform: uppercase;
+            display: block;
         }
 
         .nav-badge {
@@ -231,7 +225,6 @@
             box-shadow: 0 0 12px rgba(255, 46, 59, 0.4);
         }
 
-        /* Modal */
         .modal-overlay {
             display: none;
             position: fixed;
@@ -365,7 +358,7 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <img src="OIG4.png" alt="The Afflicted RP Logo" class="nav-logo">
             <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
@@ -373,6 +366,7 @@
             <a href="roles.html" class="nav-btn active">Roles</a>
             <a href="locations.html" class="nav-btn">Locations</a>
             <a href="rules.html" class="nav-btn">Rules</a>
+            <a href="lore.html" class="nav-btn">Lore</a>
         </div>
     </nav>
 
@@ -460,7 +454,6 @@
         </section>
     </main>
 
-    <!-- Afflicted Info Modal -->
     <div class="modal-overlay" id="role-modal" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
         <div class="modal-card">
             <div class="modal-header">
@@ -490,6 +483,7 @@
                 <a href="roles.html" class="highlight">Roles</a>
                 <a href="locations.html">Locations</a>
                 <a href="rules.html">Rules</a>
+                <a href="lore.html">Lore</a>
                 <a href="copyright.html">Copyright Intent</a>
             </div>
         </div>
