@@ -55,19 +55,13 @@
             text-decoration: none;
         }
 
-        .nav-logo-placeholder {
+        .nav-logo {
             height: 44px;
-            padding: 0 0.9rem;
+            width: auto;
+            max-width: 150px;
+            object-fit: contain;
             border-radius: 8px;
-            border: 1px dashed rgba(73, 255, 106, 0.45);
-            background: rgba(73, 255, 106, 0.06);
-            color: var(--toxic-green);
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.72rem;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            text-transform: uppercase;
+            display: block;
         }
 
         .nav-badge {
@@ -124,42 +118,29 @@
 
         .hero {
             text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .role-tag {
-            display: inline-block;
-            font-family: 'Orbitron', sans-serif;
-            font-size: 0.8rem;
-            letter-spacing: 2px;
-            color: var(--blood-red);
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
+            margin-bottom: 2.5rem;
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-size: clamp(2rem, 5vw, 3rem);
             font-weight: 800;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             letter-spacing: 1px;
         }
 
         .subtitle {
             color: var(--text-muted);
             font-size: 1.05rem;
-            max-width: 600px;
-            margin: 0 auto;
         }
 
         .card {
             background: var(--card-bg);
             border: 1px solid rgba(255, 255, 255, 0.08);
             border-radius: 20px;
-            padding: 2.25rem;
+            padding: 2rem;
             position: relative;
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-            margin-bottom: 1.75rem;
         }
 
         .card::before {
@@ -174,34 +155,26 @@
 
         .card h2 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             letter-spacing: 1.5px;
-            margin-bottom: 1.15rem;
+            margin-bottom: 1rem;
             color: var(--toxic-green);
             text-transform: uppercase;
         }
 
         .rule-list {
-            list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 0.85rem;
+            gap: 0.8rem;
         }
 
-        .rule-list li {
+        .rule-item {
             background: rgba(255, 255, 255, 0.03);
             border: 1px solid rgba(255, 255, 255, 0.07);
-            border-left: 4px solid var(--blood-red);
+            border-left: 3px solid var(--blood-red);
             border-radius: 12px;
-            padding: 0.95rem 1.2rem;
+            padding: 0.9rem 1.15rem;
             color: #d5dcd7;
-            font-size: 1rem;
-        }
-
-        .rule-title {
-            font-weight: 700;
-            color: var(--toxic-green);
-            margin-right: 0.35rem;
         }
 
         footer {
@@ -255,7 +228,7 @@
 
     <nav>
         <a href="index.html" class="nav-left">
-            <div class="nav-logo-placeholder">No Logo Yet</div>
+            <img src="OIG4.png" alt="The Afflicted RP Logo" class="nav-logo">
             <div class="nav-badge">The Afflicted RP</div>
         </a>
         <div class="nav-menu">
@@ -263,26 +236,26 @@
             <a href="roles.html" class="nav-btn">Roles</a>
             <a href="locations.html" class="nav-btn">Locations</a>
             <a href="rules.html" class="nav-btn active">Rules</a>
+            <a href="lore.html" class="nav-btn">Lore</a>
         </div>
     </nav>
 
     <main>
         <section class="hero">
-            <div class="role-tag">The Afflicted RP</div>
-            <h1>Rules</h1>
-            <p class="subtitle">Follow these rules during every session.</p>
+            <h1>Server Rules</h1>
+            <p class="subtitle">Standards required to keep sessions fair and immersive.</p>
         </section>
 
         <section class="card">
-            <h2>Server Rules</h2>
-            <ul class="rule-list">
-                <li><span class="rule-title">MEDIUM gear at max</span> — No heavy stuff or OP items like tanks, grenades, etc.</li>
-                <li><span class="rule-title">Afflicted are normalized zombies</span> — Just with some benefits, you are not a mutant.</li>
-                <li><span class="rule-title">RP fear correctly</span> — Your surviving in an abandoned city alone.</li>
-                <li><span class="rule-title">LIMIT CRP</span> — As much as possible, let people develop character lore.</li>
-                <li><span class="rule-title">No trolling</span> — Kick then a ban.</li>
-                <li><span class="rule-title">No random killing, meta gaming, god modding</span></li>
-            </ul>
+            <h2>Core Guidelines</h2>
+            <div class="rule-list">
+                <div class="rule-item">Medium gear max — no heavy or overpowered items.</div>
+                <div class="rule-item">Normalized afflicted/zombies — no unapproved mutants.</div>
+                <div class="rule-item">RP fear correctly in dangerous encounters.</div>
+                <div class="rule-item">Limit CRP strictly for character lore.</div>
+                <div class="rule-item">Zero tolerance for trolling (kick/ban).</div>
+                <div class="rule-item">No RDM, meta gaming, or god modding.</div>
+            </div>
         </section>
     </main>
 
@@ -296,6 +269,7 @@
                 <a href="roles.html">Roles</a>
                 <a href="locations.html">Locations</a>
                 <a href="rules.html" class="highlight">Rules</a>
+                <a href="lore.html">Lore</a>
                 <a href="copyright.html">Copyright Intent</a>
             </div>
         </div>
