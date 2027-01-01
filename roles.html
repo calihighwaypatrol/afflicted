@@ -200,12 +200,6 @@
             color: var(--text-main);
         }
 
-        .role-right {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-        }
-
         .role-cap {
             font-family: 'Orbitron', sans-serif;
             font-size: 0.8rem;
@@ -392,17 +386,23 @@
             <h2>The Afflicted</h2>
             <div class="role-list">
                 <div class="role-item">
-                    <span class="role-name">Speed</span>
+                    <div class="role-name-group">
+                        <span class="role-name">Speed</span>
+                        <button type="button" class="info-btn" data-role="speed">Info</button>
+                    </div>
                     <span class="role-cap">0/3</span>
                 </div>
                 <div class="role-item">
-                    <span class="role-name">Heavy</span>
+                    <div class="role-name-group">
+                        <span class="role-name">Heavy</span>
+                        <button type="button" class="info-btn" data-role="heavy">Info</button>
+                    </div>
                     <span class="role-cap">0/3</span>
                 </div>
                 <div class="role-item">
                     <div class="role-name-group">
                         <span class="role-name">Strength</span>
-                        <button type="button" class="info-btn" id="open-strength-info">Info</button>
+                        <button type="button" class="info-btn" data-role="strength">Info</button>
                     </div>
                     <span class="role-cap">0/2</span>
                 </div>
@@ -460,22 +460,22 @@
         </section>
     </main>
 
-    <!-- Strength Afflicted Info Modal -->
-    <div class="modal-overlay" id="strength-modal" role="dialog" aria-modal="true" aria-labelledby="strength-modal-title">
+    <!-- Afflicted Info Modal -->
+    <div class="modal-overlay" id="role-modal" role="dialog" aria-modal="true" aria-labelledby="role-modal-title">
         <div class="modal-card">
             <div class="modal-header">
-                <div class="modal-title" id="strength-modal-title">Strength Afflicted.</div>
-                <button type="button" class="close-btn" id="close-strength-info" aria-label="Close">&times;</button>
+                <div class="modal-title" id="role-modal-title"></div>
+                <button type="button" class="close-btn" id="close-role-info" aria-label="Close">&times;</button>
             </div>
-            <img src="OIG3.ovpbTZS3SzRcJYx_.On.png" alt="Strength Afflicted" class="modal-img">
+            <img src="" alt="" class="modal-img" id="role-modal-img">
             <div class="dossier-block">
-                <span class="dossier-label">Behavior:</span>[Subject is mostly hostile toward non-assimilated targets, often screeching or even charging at them with intense heavy running].
-            </div>
-            <div class="dossier-block">
-                <span class="dossier-label">Location:</span>[Subject can be found in abandoned buildings, or dark areas where trapped water pools are most of the time.]
+                <span class="dossier-label">Behavior:</span><span id="role-modal-behavior"></span>
             </div>
             <div class="dossier-block">
-                <span class="dossier-label">Lore:</span>[ Subject is one of 3 paths of the 'Evolution.' in which it chose strength. Common strength afflicted have yellow dim glowing eyes, aggressive behavior, and a lot of fungi-like build up in one arm, providing mass protection in a certain spot, using it as that weapon like a massive hammer toward un-assimilated targets.]
+                <span class="dossier-label">Location:</span><span id="role-modal-location"></span>
+            </div>
+            <div class="dossier-block">
+                <span class="dossier-label">Lore:</span><span id="role-modal-lore"></span>
             </div>
         </div>
     </div>
@@ -496,11 +496,55 @@
     </footer>
 
     <script>
-        const openBtn = document.getElementById("open-strength-info");
-        const closeBtn = document.getElementById("close-strength-info");
-        const modal = document.getElementById("strength-modal");
+        const ROLE_DOSSIERS = {
+            speed: {
+                title: "Speed Afflicted",
+                img: "OIG1.png",
+                alt: "Speed Afflicted",
+                behavior: "Subject is aggressive toward loud noises or non-assimilated targets. Often screeching or charging at them with intense speed, often cracking or detaching its own body out of place sometimes due to the intense speed, leaving toxic spores near the body to spread further.",
+                location: "Subject is often seen on rooftops or open areas, commonly near medical centers or hospitals. Can also be found in dark areas or dim lighting, with most of the time with some pools of water or wet damp enviorments.",
+                lore: "Subject is often hospitalized civilians or unhealthy hosts who could not withstand further evolution. White dim glowing eyes, often flat dead hair, and often very skinny. Since the subject is often unhealthy, its evolution state did not allow it to create spores or disorted bodymass for protection, leaving it with intense speed andd agility, but little damage."
+            },
+            strength: {
+                title: "Strength Afflicted.",
+                img: "OIG3.ovpbTZS3SzRcJYx_.On.png",
+                alt: "Strength Afflicted",
+                behavior: "[Subject is mostly hostile toward non-assimilated targets, often screeching or even charging at them with intense heavy running].",
+                location: "[Subject can be found in abandoned buildings, or dark areas where trapped water pools are most of the time.]",
+                lore: "[ Subject is one of 3 paths of the 'Evolution.' in which it chose strength. Common strength afflicted have yellow dim glowing eyes, aggressive behavior, and a lot of fungi-like build up in one arm, providing mass protection in a certain spot, using it as that weapon like a massive hammer toward un-assimilated targets.]"
+            },
+            heavy: {
+                title: "Heavy Afflicted",
+                img: "OIG3..png",
+                alt: "Heavy Afflicted",
+                behavior: "Subject is very hostile toward un-assimilated targets. Often roaring in a Disorted torn screech or yell. Subject will use brute force, ramming through barricades if weak enough, or even decayed old building areas to get to its target.",
+                location: "Subject is often seen in strongholds of abandoned buildings, or large trapped water pools with overgrown plant-life, with little to no light, often damp air. Subject can also be found in open spaces like streets or fronts of buildings, but that is rare.",
+                lore: "Subject is one of the few strongest afflicted, often being a healthy and reliable host. A rare chemical reaction makes the subjects body build massive spores and body-mass for extra layers of flesh and build-up acting as armor. When charging, it is common to see it bash into objects often losing some of its overgrown bodymass or limbs."
+            }
+        };
 
-        openBtn.addEventListener("click", () => modal.classList.add("open"));
+        const modal = document.getElementById("role-modal");
+        const titleEl = document.getElementById("role-modal-title");
+        const imgEl = document.getElementById("role-modal-img");
+        const behaviorEl = document.getElementById("role-modal-behavior");
+        const locationEl = document.getElementById("role-modal-location");
+        const loreEl = document.getElementById("role-modal-lore");
+        const closeBtn = document.getElementById("close-role-info");
+
+        document.querySelectorAll(".info-btn[data-role]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const dossier = ROLE_DOSSIERS[btn.dataset.role];
+                if (!dossier) return;
+                titleEl.textContent = dossier.title;
+                imgEl.src = dossier.img;
+                imgEl.alt = dossier.alt;
+                behaviorEl.textContent = dossier.behavior;
+                locationEl.textContent = dossier.location;
+                loreEl.textContent = dossier.lore;
+                modal.classList.add("open");
+            });
+        });
+
         closeBtn.addEventListener("click", () => modal.classList.remove("open"));
         modal.addEventListener("click", (e) => {
             if (e.target === modal) modal.classList.remove("open");
